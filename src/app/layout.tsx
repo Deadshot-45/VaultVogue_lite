@@ -3,14 +3,19 @@ import type { Metadata } from "next";
 import { Providers } from "./providers";
 import { Cormorant_Garamond, Montserrat } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { DEFAULT_SITE_URL, generateSiteSchemaGraph, sanitizeBaseUrl } from "@/lib/seo";
+import {
+  DEFAULT_SITE_URL,
+  generateSiteSchemaGraph,
+  getMetadataBase,
+  sanitizeBaseUrl,
+} from "@/lib/seo";
 
 const siteUrl = sanitizeBaseUrl(
   process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL
 );
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: getMetadataBase(siteUrl),
   title: {
     default: "VAULT VOGUE — Curated Luxury Fashion & Archival Atelier",
     template: "%s | VAULT VOGUE",

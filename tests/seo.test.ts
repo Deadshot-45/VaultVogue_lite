@@ -15,6 +15,12 @@ describe("SEO Architecture Verification", () => {
       assert.equal(sanitizeBaseUrl("https://vaultvogue.com///"), "https://vaultvogue.com");
       assert.equal(sanitizeBaseUrl("https://vaultvogue.com"), "https://vaultvogue.com");
     });
+
+    test("handles protocol-less and invalid URLs gracefully without throwing", () => {
+      assert.equal(sanitizeBaseUrl("vault-vogue-lite.vercel.app"), "https://vault-vogue-lite.vercel.app");
+      assert.equal(sanitizeBaseUrl(""), "https://vault-vogue-lite.vercel.app");
+      assert.equal(sanitizeBaseUrl(undefined), "https://vault-vogue-lite.vercel.app");
+    });
   });
 
   describe("getRobotsConfig", () => {

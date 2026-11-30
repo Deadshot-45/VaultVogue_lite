@@ -9,7 +9,11 @@ if (fs.existsSync(".env.prod") && typeof process.loadEnvFile === "function") {
   }
 }
 
-const apiUrl = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL;
+const rawApiUrl = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL;
+let apiUrl = rawApiUrl ? rawApiUrl.trim() : "";
+if (apiUrl && !/^https?:\/\//i.test(apiUrl)) {
+  apiUrl = `https://${apiUrl}`;
+}
 const remotePatterns = [
   {
     protocol: "http",

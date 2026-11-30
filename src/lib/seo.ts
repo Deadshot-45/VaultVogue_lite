@@ -1,7 +1,47 @@
-export const DEFAULT_SITE_URL =
+/**
+ * Normalizes any URL by ensuring valid protocol and stripping trailing slashes.
+ * Safely handles missing protocols (e.g. VERCEL_URL without https://),
+ * empty strings, or invalid inputs.
+ */
+export function sanitizeBaseUrl(url?: string): string {
+  const fallback = "https://vault-vogue-lite.vercel.app";
+  if (!url || typeof url !== "string" || !url.trim()) {
+    return fallback;
+  }
+
+  let clean = url.trim().replace(/\/+$/, "");
+
+  // If protocol is missing (e.g. "vault-vogue-lite.vercel.app" or VERCEL_URL)
+  if (!/^https?:\/\//i.test(clean)) {
+    clean = `https://${clean}`;
+  }
+
+  try {
+    const parsed = new URL(clean);
+    return parsed.origin;
+  } catch {
+    return fallback;
+  }
+}
+
+/**
+ * Returns a guaranteed valid URL object for metadataBase.
+ */
+export function getMetadataBase(url?: string): URL {
+  const clean = sanitizeBaseUrl(url);
+  try {
+    return new URL(clean);
+  } catch {
+    return new URL("https://vault-vogue-lite.vercel.app");
+  }
+}
+
+export const DEFAULT_SITE_URL = sanitizeBaseUrl(
   process.env.SITE_URL ||
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://vault-vogue-lite.vercel.app";
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ||
+    "https://vault-vogue-lite.vercel.app"
+);
 
 export interface SiteEntityConfig {
   baseUrl?: string;
@@ -11,13 +51,6 @@ export interface SiteEntityConfig {
   logoUrl?: string;
   sameAs?: string[];
   contactEmail?: string;
-}
-
-/**
- * Normalizes any URL by stripping trailing slashes.
- */
-export function sanitizeBaseUrl(url: string = DEFAULT_SITE_URL): string {
-  return url.replace(/\/+$/, "");
 }
 
 /**
