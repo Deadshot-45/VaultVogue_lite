@@ -30,3 +30,8 @@ dist-ssr
 # Agents
 *.agents
 *.agentignore
+
+.env.prod
+.env.local
+.env.dev
+.env.*

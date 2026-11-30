@@ -122,7 +122,8 @@ export default async function ProductPage(props: PageProps) {
     notFound();
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
+  const siteUrl =
+    process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
 
   // Schema.org Structured Data
   const productSchema = generateProductSchema(

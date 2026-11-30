@@ -6,7 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { DEFAULT_SITE_URL, generateSiteSchemaGraph, sanitizeBaseUrl } from "@/lib/seo";
 
 const siteUrl = sanitizeBaseUrl(
-  process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL
+  process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL
 );
 
 export const metadata: Metadata = {

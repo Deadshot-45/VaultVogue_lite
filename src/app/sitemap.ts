@@ -3,7 +3,8 @@ import { DEFAULT_SITE_URL, getSitemapConfig, type DynamicSitemapItem } from "@/l
 import { serverFetch } from "@/lib/services/serverApi";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
+  const siteUrl =
+    process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
   const dynamicItems: DynamicSitemapItem[] = [];
 
   try {

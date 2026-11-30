@@ -1,5 +1,7 @@
 export const DEFAULT_SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://vault-vogue-lite.vercel.app";
+  process.env.SITE_URL ||
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://vault-vogue-lite.vercel.app";
 
 export interface SiteEntityConfig {
   baseUrl?: string;

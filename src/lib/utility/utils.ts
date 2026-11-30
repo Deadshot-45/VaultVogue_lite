@@ -5,10 +5,11 @@ import { useMutation } from "@tanstack/react-query";
 export const resolveProductImage = (image: string) => {
   if (!image) return "/fallback.png";
   if (image.startsWith("http")) return image;
-  return `${process.env.NEXT_PUBLIC_API_URL}/${image}`;
+  const baseUrl = (process.env.API_URL || process.env.NEXT_PUBLIC_API_URL)?.replace(/\/$/, "");
+  return `${baseUrl}/${image}`;
 };
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "";
+const API_URL = (process.env.API_URL || process.env.NEXT_PUBLIC_API_URL)?.replace(/\/$/, "") ?? "";
 
 export const FALLBACK_IMAGE =
   "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23f3f4f6'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' fill='%239ca3af' font-family='Arial, sans-serif' font-size='18'%3ENo image%3C/text%3E%3C/svg%3E";
@@ -176,7 +177,7 @@ export const uploadImageToServer = async (file: File): Promise<string> => {
         const base64 = reader.result as string;
         const res = await productService.uploadImage(base64, file.name);
         if (res && res.success) {
-          const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+          const baseUrl = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
           const finalUrl = res.url.startsWith("http")
             ? res.url
             : `${baseUrl.replace(/\/$/, "")}${res.url}`;

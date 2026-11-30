@@ -60,7 +60,7 @@ export function normalizeApiError(error: unknown): ApiError {
 }
 
 const getBaseUrl = () => {
-  const envUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+  const envUrl = (process.env.API_URL || process.env.NEXT_PUBLIC_API_URL)?.replace(/\/$/, "");
 
   if (typeof window === "undefined") {
     return process.env.API_URL || envUrl || "http://localhost:5000";
