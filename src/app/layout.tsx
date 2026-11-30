@@ -3,11 +3,60 @@ import type { Metadata } from "next";
 import { Providers } from "./providers";
 import { Cormorant_Garamond, Montserrat } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-// import { SpeedInsights } from "@vercel/speed-insights/next";
+import { DEFAULT_SITE_URL, generateSiteSchemaGraph, sanitizeBaseUrl } from "@/lib/seo";
+
+const siteUrl = sanitizeBaseUrl(
+  process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL
+);
 
 export const metadata: Metadata = {
-  title: "Vault Vogue",
-  description: "Modern E-commerce Experience",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "VAULT VOGUE — Curated Luxury Fashion & Archival Atelier",
+    template: "%s | VAULT VOGUE",
+  },
+  description:
+    "Curated luxury fashion archive featuring technical outerwear, sculpted tailoring, and editorial silhouettes with cryptographic NFC provenance.",
+  keywords: [
+    "luxury fashion",
+    "archival garments",
+    "editorial fashion",
+    "technical outerwear",
+    "high-density tailoring",
+    "VAULT VOGUE",
+    "cryptographic NFC apparel",
+    "designer streetwear",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: siteUrl,
+    siteName: "VAULT VOGUE",
+    title: "VAULT VOGUE — Curated Luxury Fashion & Archival Atelier",
+    description:
+      "Curated luxury fashion archive featuring technical outerwear, sculpted tailoring, and editorial silhouettes with cryptographic NFC provenance.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "VAULT VOGUE — Curated Luxury Fashion & Archival Atelier",
+    description:
+      "Curated luxury fashion archive featuring technical outerwear, sculpted tailoring, and editorial silhouettes with cryptographic NFC provenance.",
+    creator: "@vaultvogue",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 const cormorant = Cormorant_Garamond({
@@ -28,6 +77,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = generateSiteSchemaGraph({ baseUrl: siteUrl });
+
   return (
     <html
       lang="en"
@@ -37,6 +88,10 @@ export default function RootLayout({
       className={`${cormorant.variable} ${montserrat.variable} vault-storefront dark`}
     >
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <link
           rel="preconnect"
           href="https://images.unsplash.com"

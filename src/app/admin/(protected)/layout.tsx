@@ -6,6 +6,10 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Vault Vogue — Admin Console",
   description: "Admin panel for Vault Vogue luxury e-commerce platform",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function AdminLayout({

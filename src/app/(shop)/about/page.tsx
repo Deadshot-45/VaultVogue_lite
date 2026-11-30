@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,10 +11,26 @@ import {
   Recycle,
 } from "lucide-react";
 
-export const metadata = {
-  title: "About Maison | VAULT VOGUE",
+export const metadata: Metadata = {
+  title: "About the Maison",
   description:
     "Discover the architectural philosophy, fiber integrity, and cryptographic provenance behind VAULT VOGUE.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: "About the Maison | VAULT VOGUE",
+    description:
+      "Discover the architectural philosophy, fiber integrity, and cryptographic provenance behind VAULT VOGUE.",
+    type: "website",
+    url: "/about",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About the Maison | VAULT VOGUE",
+    description:
+      "Discover the architectural philosophy, fiber integrity, and cryptographic provenance behind VAULT VOGUE.",
+  },
 };
 
 const PILLARS = [

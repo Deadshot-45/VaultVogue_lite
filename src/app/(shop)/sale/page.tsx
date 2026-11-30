@@ -1,189 +1,28 @@
-"use client";
+import type { Metadata } from "next";
+import SalePage from "./sale-page";
 
-import React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
-import {
-  Loader2,
-  ArrowRight,
-  ChevronRight,
-  AlertCircle,
-} from "lucide-react";
-import ProductCardComponent from "@/features/products/components/product-card";
-import { useGetProducts } from "@/lib/queries/useGetProducts";
-import { ProductCardSkeletonGrid } from "@/features/products/components/product-card-skeleton";
-import { Button } from "@/components/ui/button";
+export const metadata: Metadata = {
+  title: "Private Archive & Seasonal Sale",
+  description:
+    "Explore VAULT VOGUE's Private Archive — curated archival pieces and seasonal favorites at Maison special pricing. Limited-edition luxury fashion at an exceptional value.",
+  alternates: {
+    canonical: "/sale",
+  },
+  openGraph: {
+    title: "Private Archive & Seasonal Sale | VAULT VOGUE",
+    description:
+      "Explore VAULT VOGUE's Private Archive — curated archival pieces and seasonal favorites at Maison special pricing.",
+    type: "website",
+    url: "/sale",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Private Archive & Seasonal Sale | VAULT VOGUE",
+    description:
+      "Explore VAULT VOGUE's Private Archive — curated archival pieces and seasonal favorites at Maison special pricing.",
+  },
+};
 
-export default function SalePage() {
-  const router = useRouter();
-
-  const { data, isLoading, isFetchingNextPage, fetchNextPage, hasNextPage } =
-    useGetProducts({
-      isSale: true,
-      label: "sale",
-      limit: 12,
-    });
-
-  const products = data?.pages.flatMap((page) => page) || [];
-
-  return (
-    <div className="min-h-screen bg-(--vault-bg) text-(--vault-ink) transition-colors duration-300">
-      {/* Breadcrumb Navigation */}
-      <div className="w-full border-b border-(--vault-line) bg-(--vault-panel)/60 py-3 backdrop-blur-sm">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-(--vault-muted)"
-          >
-            <Link
-              href="/"
-              className="hover:text-(--vault-accent) transition-colors"
-            >
-              Vault Vogue
-            </Link>
-            <ChevronRight size={10} className="text-(--vault-line)" />
-            <Link
-              href="/products"
-              className="hover:text-(--vault-accent) transition-colors"
-            >
-              Catalog
-            </Link>
-            <ChevronRight size={10} className="text-(--vault-line)" />
-            <span className="text-(--vault-accent) font-semibold">
-              Private Archive &amp; Seasonal Sale
-            </span>
-          </nav>
-        </div>
-      </div>
-
-      {/* Hero Section */}
-      <section className="relative overflow-hidden py-16 sm:py-24 text-center border-b border-(--vault-line) bg-(--vault-panel)">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6">
-          <div className="flex items-center justify-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-(--vault-accent) animate-pulse" />
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.25em] text-(--vault-accent)">
-              THE PRIVATE ARCHIVE · EDITIONS ROTATION
-            </p>
-          </div>
-
-          <div className="mx-auto my-4 h-px w-12 bg-(--vault-accent)/40" />
-
-          <h1 className="mt-4 font-serif text-4xl sm:text-6xl font-light uppercase tracking-tight text-(--vault-ink) leading-none">
-            Seasonal Picks with <br />
-            <span className="italic text-(--vault-accent)">
-              Maison Special
-            </span>{" "}
-            Pricing.
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-xl font-sans text-xs sm:text-sm leading-relaxed text-(--vault-muted)">
-            Explore a curated selection of archival pieces and seasonal
-            favorites, offering restrained luxury at an exceptional value for
-            our collectors.
-          </p>
-
-          <div className="mt-8 flex justify-center gap-4">
-            <button
-              onClick={() => router.push("/products?badge=sale")}
-              className="btn-primary inline-flex items-center gap-2 px-8 py-3.5 font-mono text-xs uppercase tracking-widest font-bold cursor-pointer"
-            >
-              Explore Archive Pieces <ArrowRight size={14} />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Product List */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        {isLoading ? (
-          <ProductCardSkeletonGrid
-            count={6}
-            columns="grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
-          />
-        ) : products.length === 0 ? (
-          <div className="mx-auto my-12 max-w-md border border-(--vault-line) bg-(--vault-panel) p-8 text-center space-y-3">
-            <AlertCircle
-              size={28}
-              className="mx-auto text-(--vault-accent)"
-            />
-            <h3 className="font-serif text-xl uppercase tracking-tight text-(--vault-ink)">
-              No Archival Creations Marked Down
-            </h3>
-            <p className="font-sans text-xs text-(--vault-muted)">
-              All seasonal editions are currently reserved. Discover the primary
-              collection across our catalog.
-            </p>
-            <Link
-              href="/products"
-              className="btn-primary inline-block px-6 py-2.5 font-mono text-xs uppercase tracking-wider font-bold mt-4"
-            >
-              Browse All Products
-            </Link>
-          </div>
-        ) : (
-          <>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-              {products.map((p, i) => (
-                <motion.div
-                  key={p.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.04 }}
-                >
-                  <ProductCardComponent product={p} />
-                </motion.div>
-              ))}
-            </div>
-
-            {hasNextPage && (
-              <div className="mt-12 text-center">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="rounded-none border border-(--vault-line) bg-(--vault-panel) px-8 font-mono text-xs uppercase tracking-wider text-(--vault-ink) hover:border-(--vault-accent) transition-all cursor-pointer"
-                  onClick={() => fetchNextPage()}
-                  disabled={isFetchingNextPage}
-                >
-                  {isFetchingNextPage ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin text-(--vault-accent)" />
-                  ) : null}
-                  {isFetchingNextPage
-                    ? "Loading Archive..."
-                    : "Load More Pieces"}
-                </Button>
-              </div>
-            )}
-          </>
-        )}
-      </section>
-
-      {/* Footer Banner */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="border border-(--vault-line) bg-(--vault-panel) p-8 sm:p-14 text-center shadow-lg">
-          <div className="relative z-10 max-w-xl mx-auto space-y-4">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-(--vault-accent) flex items-center justify-center gap-1.5">
-              MAISON ARCHIVIST
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-light uppercase tracking-tight text-(--vault-ink)">
-              Refresh Your Silhouette
-            </h2>
-            <p className="font-sans text-xs sm:text-sm text-(--vault-muted) leading-relaxed max-w-sm mx-auto">
-              Build your next look with marked-down essentials from across our
-              collections before the selection rotates.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/products?badge=sale"
-                className="btn-primary inline-flex items-center gap-2 px-8 py-3.5 font-mono text-xs uppercase tracking-widest font-bold"
-              >
-                Explore All Offers <ArrowRight size={13} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+export default function Page() {
+  return <SalePage />;
 }

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, cache } from "react";
 import { ProductDetailPage } from "@/features/products/components/ProductDetailPage";
 import { serverFetch } from "@/lib/services/serverApi";
 import { mapProduct } from "@/lib/queries/useGetProducts";
 import { mapApiProductToVariantProduct } from "@/lib/utility/category-adapter";
 import type { VariantProduct } from "@/features/storefront/types/variant";
+import { DEFAULT_SITE_URL, generateProductSchema } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{
@@ -21,25 +22,13 @@ type ResponseById = {
   data: any;
 };
 
-export const metadata: Metadata = {
-  title: "Archival Garment Silhouette | VAULT VOGUE Atelier",
-  description:
-    "Curated collection piece designed for timeless, modern editorial fashion.",
-};
-
-export default async function ProductPage(props: PageProps) {
-  const { id } = await props.params;
-  if (props.searchParams) {
-    await props.searchParams;
-  }
-
+const getProduct = cache(async (id: string): Promise<VariantProduct | null> => {
   let rawProduct: any = null;
 
   // 1. Fetch real product by ID from backend API
   try {
     const response = await serverFetch<ResponseById>(`/products/getById/${id}`);
     rawProduct = response?.data || response;
-    console.log(response?.data || response);
   } catch (error) {
     console.warn("API product lookup failed for ID:", id, error);
   }
@@ -59,9 +48,8 @@ export default async function ProductPage(props: PageProps) {
     }
   }
 
-  // 3. If product does not exist in API, trigger 404
   if (!rawProduct || (!rawProduct._id && !rawProduct.id)) {
-    notFound();
+    return null;
   }
 
   rawProduct._id = rawProduct._id || rawProduct.id;
@@ -73,30 +61,85 @@ export default async function ProductPage(props: PageProps) {
     activeProduct.variants = rawProduct.variants;
   }
 
-  const clientUrl = process.env.NEXT_PUBLIC_API || "https://vaultvogue.com";
+  return activeProduct;
+});
 
-  // Schema.org Structured Data
-  const productSchema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: activeProduct.name,
-    image: activeProduct.colors.map((c) => c.image),
-    description: activeProduct.description,
-    category: activeProduct.category,
-    sku: activeProduct.code,
-    offers: {
-      "@type": "Offer",
-      price: activeProduct.price.toString(),
-      priceCurrency: "INR",
-      priceValidUntil: "2027-12-31",
-      availability: "https://schema.org/InStock",
-      url: `${clientUrl}/products/${activeProduct.slug || activeProduct.id}`,
-      seller: {
-        "@type": "Organization",
-        name: "VAULT VOGUE Maison",
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const { id } = await props.params;
+  const product = await getProduct(id);
+
+  if (!product) {
+    return {
+      title: "Archival Garment Silhouette",
+      description:
+        "Curated collection piece designed for timeless, modern editorial fashion.",
+      alternates: {
+        canonical: `/products/${id}`,
       },
+    };
+  }
+
+  const title = product.name;
+  const description =
+    product.description ||
+    `Explore ${product.name} from the VAULT VOGUE Atelier. High-density tailoring and archival craft.`;
+  const images = (product.colors || [])
+    .map((c) => c.image)
+    .filter((img): img is string => typeof img === "string" && img.length > 0);
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `/products/${id}`,
+    },
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: `/products/${id}`,
+      images: images.length > 0 ? images.map((url) => ({ url, alt: title })) : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: images.length > 0 ? images : undefined,
     },
   };
+}
+
+export default async function ProductPage(props: PageProps) {
+  const { id } = await props.params;
+  if (props.searchParams) {
+    await props.searchParams;
+  }
+
+  const activeProduct = await getProduct(id);
+
+  // If product does not exist in API, trigger 404
+  if (!activeProduct) {
+    notFound();
+  }
+
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL;
+
+  // Schema.org Structured Data
+  const productSchema = generateProductSchema(
+    {
+      name: activeProduct.name,
+      description: activeProduct.description,
+      category: activeProduct.category,
+      code: activeProduct.code,
+      price: activeProduct.price,
+      currency: "INR",
+      slugOrId: activeProduct.slug || activeProduct.id,
+      images: (activeProduct.colors || [])
+        .map((c) => c.image)
+        .filter((img): img is string => typeof img === "string" && img.length > 0),
+    },
+    siteUrl
+  );
 
   return (
     <>

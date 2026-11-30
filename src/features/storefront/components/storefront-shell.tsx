@@ -413,7 +413,7 @@ export function StorefrontChrome({
                   ? `Deliver to ${location.pincode}, ${location.city}. Click to change delivery location`
                   : "Select delivery location"
               }
-              className="header-action-icon hidden lg:flex h-10 items-center gap-2 border border-(--vault-line) bg-(--vault-canvas)/40 backdrop-blur-md px-3 font-mono text-[10px] uppercase tracking-wider text-(--vault-ink) transition hover:border-(--vault-accent) hover:text-(--vault-accent) touch-manipulation focus-visible:ring-2 focus-visible:ring-(--vault-accent) focus-visible:outline-none max-w-[210px]"
+              className="header-action-icon cursor-pointer hidden lg:flex h-10 items-center gap-2 border border-(--vault-line) bg-(--vault-canvas)/40 backdrop-blur-md px-3 font-mono text-[10px] uppercase tracking-wider text-(--vault-ink) transition hover:border-(--vault-accent) hover:text-(--vault-accent) touch-manipulation focus-visible:ring-2 focus-visible:ring-(--vault-accent) focus-visible:outline-none max-w-[210px]"
             >
               <MapPin size={14} aria-hidden="true" className="shrink-0 text-(--vault-accent)" />
               <div className="flex flex-col text-left leading-tight truncate">
@@ -445,7 +445,7 @@ export function StorefrontChrome({
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search catalog"
-              className="header-action-icon flex h-10 w-10 items-center justify-center border border-(--vault-line) bg-(--vault-canvas)/40 backdrop-blur-md text-(--vault-ink) transition hover:border-(--vault-accent) hover:text-(--vault-accent) touch-manipulation focus-visible:ring-2 focus-visible:ring-(--vault-accent) focus-visible:outline-none"
+              className="header-action-icon cursor-pointer flex h-10 w-10 items-center justify-center border border-(--vault-line) bg-(--vault-canvas)/40 backdrop-blur-md text-(--vault-ink) transition hover:border-(--vault-accent) hover:text-(--vault-accent) touch-manipulation focus-visible:ring-2 focus-visible:ring-(--vault-accent) focus-visible:outline-none"
             >
               <Search size={16} aria-hidden="true" />
             </button>
@@ -464,7 +464,7 @@ export function StorefrontChrome({
               type="button"
               onClick={() => setWishlistOpen(true)}
               aria-label={`Open wishlist, ${wishlistCount} items`}
-              className="header-action-icon relative flex h-10 w-10 items-center justify-center border border-(--vault-line) bg-(--vault-canvas)/40 backdrop-blur-md text-(--vault-ink) transition hover:border-(--vault-accent) hover:text-(--vault-accent) touch-manipulation focus-visible:ring-2 focus-visible:ring-(--vault-accent) focus-visible:outline-none"
+              className="header-action-icon cursor-pointer relative flex h-10 w-10 items-center justify-center border border-(--vault-line) bg-(--vault-canvas)/40 backdrop-blur-md text-(--vault-ink) transition hover:border-(--vault-accent) hover:text-(--vault-accent) touch-manipulation focus-visible:ring-2 focus-visible:ring-(--vault-accent) focus-visible:outline-none"
             >
               <Heart size={16} aria-hidden="true" />
               {wishlistCount > 0 && (
@@ -498,7 +498,7 @@ export function StorefrontChrome({
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`Open shopping bag, ${cartCount} items`}
-              className="header-action-icon relative flex h-10 items-center gap-2 border border-(--vault-line) bg-(--vault-canvas)/40 backdrop-blur-md px-3.5 transition hover:border-(--vault-accent) touch-manipulation focus-visible:ring-2 focus-visible:ring-(--vault-accent) focus-visible:outline-none"
+              className="header-action-icon cursor-pointer relative flex h-10 items-center gap-2 border border-(--vault-line) bg-(--vault-canvas)/40 backdrop-blur-md px-3.5 transition hover:border-(--vault-accent) touch-manipulation focus-visible:ring-2 focus-visible:ring-(--vault-accent) focus-visible:outline-none"
             >
               <ShoppingBag size={16} aria-hidden="true" />
               <span className="font-mono text-[10px] uppercase hidden sm:inline">Bag</span>

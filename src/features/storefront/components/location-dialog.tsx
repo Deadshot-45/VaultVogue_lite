@@ -23,6 +23,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLocation } from "../context/location-context";
 import type { DeliveryLocation } from "../types/location";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export function LocationDialog() {
   const {
@@ -139,9 +146,7 @@ export function LocationDialog() {
         };
 
         setPreviewLocation(newLoc);
-        toast.success(
-          `Location detected: ${result.city} (${result.pincode})`,
-        );
+        toast.success(`Location detected: ${result.city} (${result.pincode})`);
       }
     } catch {
       setErrorMessage("GPS location lookup failed. Please enter pincode.");
@@ -153,7 +158,10 @@ export function LocationDialog() {
   const handleConfirmLocation = () => {
     if (!previewLocation) return;
 
-    const locName = selectedLocality || previewLocation.locality || previewLocation.selectedLocality;
+    const locName =
+      selectedLocality ||
+      previewLocation.locality ||
+      previewLocation.selectedLocality;
     const confirmedLocation: DeliveryLocation = {
       ...previewLocation,
       locality: locName,
@@ -169,7 +177,10 @@ export function LocationDialog() {
   };
 
   return (
-    <Dialog open={dialogOpen} onOpenChange={(open) => !open && closeLocationDialog()}>
+    <Dialog
+      open={dialogOpen}
+      onOpenChange={(open) => !open && closeLocationDialog()}
+    >
       <DialogContent className="border border-(--vault-line) bg-(--vault-canvas) text-(--vault-ink) sm:max-w-[480px] p-6 shadow-2xl">
         <DialogHeader className="space-y-1.5 text-left">
           <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-(--vault-accent)">
@@ -180,8 +191,8 @@ export function LocationDialog() {
             Choose your delivery location
           </DialogTitle>
           <DialogDescription className="font-sans text-xs text-(--vault-muted) leading-relaxed font-light">
-            Enter your postal code to calculate exact air-express delivery dates,
-            COD eligibility, and regional warehouse dispatch windows.
+            Enter your postal code to calculate exact air-express delivery
+            dates, COD eligibility, and regional warehouse dispatch windows.
           </DialogDescription>
         </DialogHeader>
 
@@ -238,7 +249,10 @@ export function LocationDialog() {
           >
             {isDetectingGps ? (
               <>
-                <Loader2 size={14} className="animate-spin text-(--vault-accent)" />
+                <Loader2
+                  size={14}
+                  className="animate-spin text-(--vault-accent)"
+                />
                 <span>Acquiring Coordinates via GPS...</span>
               </>
             ) : (
@@ -295,19 +309,28 @@ export function LocationDialog() {
                   <div className="space-y-1.5 pt-1">
                     <label className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-wider text-(--vault-muted)">
                       <Building size={11} className="text-(--vault-accent)" />
-                      Select Local Area / Post Office ({previewLocation.postOffices.length} Available)
+                      Select Local Area / Post Office (
+                      {previewLocation.postOffices.length} Available)
                     </label>
-                    <select
+                    <Select
                       value={selectedLocality}
-                      onChange={(e) => setSelectedLocality(e.target.value)}
-                      className="w-full border border-(--vault-line) bg-(--vault-canvas) px-3 py-2 font-mono text-xs text-(--vault-ink) focus:border-(--vault-accent) focus:outline-none"
+                      onValueChange={(value) => setSelectedLocality(value)}
                     >
-                      {previewLocation.postOffices.map((po) => (
-                        <option key={po} value={po}>
-                          {po}
-                        </option>
-                      ))}
-                    </select>
+                      <SelectTrigger className="w-full cursor-pointer rounded-none">
+                        <SelectValue placeholder="Select Post Office" />
+                      </SelectTrigger>
+                      <SelectContent className="w-full border rounded-none  border-(--vault-line) bg-(--vault-canvas) font-mono text-xs  focus:border-(--vault-accent) focus:outline-none">
+                        {previewLocation.postOffices.map((po) => (
+                          <SelectItem
+                            key={po}
+                            value={po}
+                            className="cursor-pointer rounded-none hover:bg-(vault-canvas)! hover:text-(--vault-accent)!"
+                          >
+                            {po}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
                 )}
 
@@ -319,7 +342,9 @@ export function LocationDialog() {
                 </p>
                 <p className="flex items-center gap-1.5">
                   <ShieldCheck size={12} className="text-emerald-500" />
-                  <span>Cash on Delivery & Secure Online Checkout Eligible</span>
+                  <span>
+                    Cash on Delivery & Secure Online Checkout Eligible
+                  </span>
                 </p>
               </div>
             </div>

@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   title: "Vault Vogue — Seller Atelier",
   description:
     "Seller portal for managing products, tracking orders, and revenue insights",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function SellerLayout({
